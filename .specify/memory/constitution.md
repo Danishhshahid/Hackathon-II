@@ -1,55 +1,144 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: [TEMPLATE] → 1.0.0
+- Modified principles: N/A (initial creation)
+- Added sections:
+  * Core Principles (5 principles defined)
+  * Technical Constraints
+  * Development Standards
+  * Governance
+- Removed sections: N/A
+- Templates requiring updates:
+  ✅ plan-template.md - Constitution Check section already present
+  ✅ spec-template.md - Requirements alignment compatible
+  ✅ tasks-template.md - Task categorization compatible
+- Follow-up TODOs: None
+-->
+
+# Evolution of Todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Behavior is defined by specification, not code. All features MUST be documented in
+specification files before any implementation begins. The specification serves as the
+single source of truth for what the system does and how it behaves.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Ensures clarity of intent, enables reproducible implementation, and
+allows the system to be regenerated from specifications without loss of functionality.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. AI-Generated Implementation
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+All implementation code MUST be generated via Claude Code. No manual implementation
+code is permitted. Human developers define specifications and validate behavior; AI
+generates the implementation.
 
-### [PRINCIPLE_6_NAME]
+**Rationale**: Maintains consistency with the spec-driven approach, ensures
+reproducibility, and leverages AI capabilities for code generation while keeping
+human oversight on requirements and validation.
 
+### III. Simplicity First
 
-[PRINCIPLE__DESCRIPTION]
+Start with minimal design and clear, deterministic behavior. Avoid premature
+optimization, unnecessary abstractions, or features not explicitly required by the
+specification. Apply YAGNI (You Aren't Gonna Need It) principles rigorously.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Reduces complexity, improves maintainability, and ensures the system
+remains understandable and debuggable. Simpler systems are easier to regenerate and
+evolve.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Evolution-Ready Design
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Design decisions MUST NOT block future phases of development. While Phase I focuses
+on in-memory console functionality, architectural choices must allow for future
+persistence, UI enhancements, and feature additions without requiring complete rewrites.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: Balances current simplicity with future extensibility. Enables
+incremental evolution from Phase I through Phase V without technical debt accumulation.
+
+### V. Reproducibility
+
+Application behavior MUST be repeatable and predictable. Given the same inputs and
+initial state, the system must produce identical outputs. All interactions must be
+deterministic and testable.
+
+**Rationale**: Essential for validation, testing, and regeneration from specifications.
+Enables confident refactoring and ensures the AI-generated implementation matches
+specification exactly.
+
+## Technical Constraints
+
+**Runtime Environment**: Python (version to be specified in technical context)
+
+**User Interface**: Command-line / console only. All interactions are text-based with
+stdin/stdout. No graphical interface, web interface, or external UI frameworks.
+
+**Data Storage**: In-memory data structures only for Phase I. No file persistence,
+no databases, no external storage systems. All data is lost when the program terminates.
+
+**AI Tooling**: Claude Code for all implementation generation. Spec-Kit Plus for
+specification management and workflow orchestration.
+
+**External Dependencies**: Not allowed in Phase I. The application must be self-contained
+with only standard library dependencies unless explicitly justified and approved.
+
+**Session Persistence**: Not allowed in Phase I. Each program execution starts with
+empty state. No data carries over between runs.
+
+## Development Standards
+
+### Feature Definition Requirements
+
+- All features MUST be defined in `specs/<feature>/spec.md` before implementation
+- Specifications MUST include user scenarios with acceptance criteria
+- Specifications MUST define functional requirements with clear identifiers (FR-001, etc.)
+- Specifications MUST include success criteria that are measurable and testable
+
+### Implementation Requirements
+
+- No manual implementation code is permitted
+- All code MUST be generated by Claude Code from specifications
+- Console interactions MUST be text-based and deterministic
+- Clear separation MUST exist between user input handling and business logic
+- State MUST be held entirely in memory using appropriate data structures
+
+### Validation Requirements
+
+- All behavior MUST match the written specification exactly
+- Application MUST run from the console without errors
+- Implementation MUST be regenerable solely from specs without loss of behavior
+- All user operations (add, update, delete, view, complete) MUST function as specified
+
+### Code Quality Standards
+
+- Code must be readable and well-structured
+- Functions should have single, clear responsibilities
+- Error handling must be explicit and informative
+- Input validation must be comprehensive
+- Edge cases must be handled gracefully
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices and guidelines. All
+implementation work, code reviews, and validation activities MUST verify compliance
+with these principles and constraints.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**:
+- Amendments require documentation of rationale and impact analysis
+- Version must be incremented according to semantic versioning
+- All dependent templates and documentation must be updated for consistency
+- Changes must be approved before implementation proceeds
+
+**Compliance Verification**:
+- All specifications must pass constitution check before planning
+- All plans must verify alignment with principles and constraints
+- All implementations must be validated against specifications
+- Violations must be justified in writing or corrected
+
+**Complexity Justification**:
+- Any deviation from simplicity principles must be explicitly justified
+- Simpler alternatives must be documented and reasons for rejection stated
+- Complexity budget is limited; unnecessary complexity is rejected
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-07 | **Last Amended**: 2026-01-07
