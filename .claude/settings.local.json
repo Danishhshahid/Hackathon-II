@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\".specify/scripts/bash/create-phr.sh\" --title \"Initialize Evolution of Todo Constitution\" --stage constitution --json)",
+      "Bash(mkdir:*)"
+    ]
+  }
+}
